@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rising Punjab | A Province in Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest-950:#04150F; --forest-900:#0A2A1E; --forest-800:#0F3D2B; --forest-700:#155238; --forest-600:#1C6B49;
+    --gold-400:#E8C468; --gold-500:#C9A227; --gold-600:#A6841D;
+    --amethyst-400:#9B7FD4; --amethyst-500:#6B3FA0;
+    --canvas:#FAF9F4; --ink:#0B120E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif; background:var(--canvas); color:var(--ink);
+    overflow-x:hidden; cursor:none;
+  }
+  @media (max-width:768px), (hover:none){ body, a, button{ cursor:auto !important; } }
+  .font-display{font-family:'Fraunces',serif;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+  .gold-text{
+    background:linear-gradient(120deg,#E8C468,#C9A227 45%,#9B7FD4);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  ::selection{background:var(--gold-500); color:var(--forest-950);}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; border:none; background:none; cursor:none;}
+  @media (max-width:768px), (hover:none){ button{ cursor:pointer !important; } }
+
+  /* ---------- custom cursor ---------- */
+  #cursor-dot, #cursor-ring{
+    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+    border-radius:50%; transform:translate(-50%,-50%); opacity:0; transition:opacity .3s;
+  }
+  #cursor-dot{ width:6px; height:6px; background:var(--gold-400); }
+  #cursor-ring{
+    width:32px; height:32px; border:1px solid rgba(250,249,244,.6);
+    box-shadow:0 0 12px 1px rgba(255,255,255,.15);
+    transition:width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1),
+               border-color .25s, box-shadow .25s, opacity .3s;
+  }
+  #cursor-ring.hover{
+    width:64px; height:64px; border-color:rgba(232,196,104,.9);
+    box-shadow:0 0 24px 4px rgba(201,162,39,.45);
+  }
+  @media (max-width:768px), (hover:none){ #cursor-dot, #cursor-ring{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; overflow:hidden;
+    background:var(--forest-950); text-align:center; padding:0 24px;
+  }
+  #river-canvas{ position:absolute; inset:0; width:100%; height:100%; }
+  .hero-fade{
+    position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to bottom, transparent, rgba(4,21,15,.4), var(--forest-950));
+  }
+  .eyebrow{
+    position:relative; z-index:2; margin-bottom:24px; font-size:12px; text-transform:uppercase;
+    letter-spacing:.35em; color:rgba(232,196,104,.8);
+    opacity:0; animation:riseIn .8s ease-out .1s forwards;
+  }
+  .hero h1{
+    position:relative; z-index:2; max-width:840px; font-size:56px; font-weight:500; line-height:1.05;
+    color:var(--canvas); opacity:0; animation:riseIn 1s ease-out .3s forwards;
+  }
+  .hero h1 em{ font-style:italic; }
+  .hero p.sub{
+    position:relative; z-index:2; margin-top:24px; max-width:620px; font-size:17px; line-height:1.6;
+    color:rgba(250,249,244,.7); opacity:0; animation:riseIn 1s ease-out .55s forwards;
+  }
+  .hero-ctas{
+    position:relative; z-index:2; margin-top:40px; display:flex; flex-wrap:wrap; gap:16px;
+    justify-content:center; opacity:0; animation:riseIn 1s ease-out .8s forwards;
+  }
+  .btn-gold{
+    background:var(--gold-500); color:var(--forest-950); font-weight:600; font-size:14px;
+    padding:14px 32px; border-radius:999px; transition:transform .25s;
+  }
+  .btn-gold:hover{ transform:scale(1.05); }
+  .btn-outline{
+    border:1px solid rgba(250,249,244,.25); color:rgba(250,249,244,.9); font-weight:600; font-size:14px;
+    padding:13px 32px; border-radius:999px; transition:border-color .25s;
+  }
+  .btn-outline:hover{ border-color:rgba(232,196,104,.6); }
+  .scroll-cue{
+    position:absolute; bottom:32px; z-index:2; color:rgba(250,249,244,.4);
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes riseIn{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+  /* ---------- projects section ---------- */
+  .section{ padding:96px 24px; }
+  .wrap{ max-width:1120px; margin:0 auto; }
+  .kicker{ font-size:12px; text-transform:uppercase; letter-spacing:.3em; margin-bottom:16px; }
+  .kicker.dark{ color:var(--forest-600); }
+  .kicker.light{ color:rgba(232,196,104,.8); }
+  h2.section-title{ font-size:40px; font-weight:500; max-width:640px; margin-bottom:24px; }
+  #projects h2.section-title{ margin-bottom:40px; color:var(--forest-950); }
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:48px; }
+  .filter-btn{
+    padding:10px 20px; border-radius:999px; font-size:14px; font-weight:500;
+    background:rgba(10,42,30,.05); color:rgba(10,42,30,.7); transition:background .2s;
+  }
+  .filter-btn:hover{ background:rgba(10,42,30,.1); }
+  .filter-btn.active{ background:var(--forest-900); color:var(--canvas); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+  .card{
+    text-align:left; border:1px solid rgba(10,42,30,.08); background:#fff; border-radius:16px;
+    padding:24px; box-shadow:0 1px 2px rgba(0,0,0,.04); transition:box-shadow .25s, transform .2s;
+    animation:cardIn .4s ease-out both;
+  }
+  .card:hover{ box-shadow:0 12px 32px rgba(4,21,15,.12); transform:translateY(-2px); }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+  .card-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .card-icon{
+    width:44px; height:44px; border-radius:12px; background:var(--forest-900); color:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+  }
+  .card-cat{ font-size:11px; color:rgba(10,42,30,.4); }
+  .card h3{ font-size:20px; font-weight:500; margin-bottom:8px; }
+  .card p.summary{ font-size:14px; line-height:1.55; color:rgba(10,42,30,.6); margin-bottom:20px; }
+  .progress-label{ display:flex; justify-content:space-between; font-size:12px; color:rgba(10,42,30,.5); margin-bottom:8px; }
+  .progress-track{ height:6px; width:100%; border-radius:999px; background:rgba(10,42,30,.08); overflow:hidden; }
+  .progress-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,var(--forest-600),var(--gold-500)); transition:width .7s ease-out; }
+
+  /* ---------- modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center;
+    background:rgba(4,21,15,.7); backdrop-filter:blur(4px); padding:24px;
+  }
+  .modal-overlay.open{ display:flex; animation:fadeIn .25s ease-out; }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  .modal{
+    max-height:85vh; overflow-y:auto; width:100%; max-width:520px; border-radius:24px; padding:32px;
+    color:var(--canvas); background:rgba(10,42,30,.55); backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(232,196,104,.15); animation:modalIn .3s ease-out;
+  }
+  @keyframes modalIn{ from{opacity:0; transform:translateY(16px) scale(.96);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .modal-head{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px; }
+  .modal-head span.cat{ font-size:11px; text-transform:uppercase; letter-spacing:.3em; color:var(--gold-400); }
+  .modal-head h3{ font-size:28px; font-weight:500; margin-top:8px; }
+  .modal-close{
+    border:1px solid rgba(250,249,244,.2); border-radius:999px; padding:8px; color:var(--canvas); cursor:pointer;
+  }
+  .modal-close:hover{ border-color:rgba(232,196,104,.6); }
+  .modal p.summary{ font-size:14px; line-height:1.6; color:rgba(250,249,244,.7); margin-bottom:28px; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+  .stat-box{ border:1px solid rgba(250,249,244,.1); border-radius:12px; padding:12px; text-align:center; }
+  .stat-box .val{ font-family:'Fraunces',serif; font-size:20px; color:var(--gold-400); }
+  .stat-box .lab{ font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:rgba(250,249,244,.5); margin-top:4px; }
+  .modal .progress-label{ color:rgba(250,249,244,.5); }
+  .modal .progress-track{ background:rgba(250,249,244,.1); margin-bottom:28px; }
+  .modal .progress-fill{ background:linear-gradient(90deg,var(--gold-500),var(--amethyst-400)); }
+  .milestone{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .milestone .num{
+    width:24px; height:24px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:11px; flex-shrink:0;
+  }
+  .milestone .num.done{ background:var(--gold-500); color:var(--forest-950); }
+  .milestone .num.pending{ border:1px solid rgba(250,249,244,.25); color:rgba(250,249,244,.4); }
+  .milestone .lbl.done{ color:var(--canvas); }
+  .milestone .lbl.pending{ color:rgba(250,249,244,.45); }
+  .milestone .lbl{ font-size:14px; }
+
+  /* ---------- vision section ---------- */
+  #vision{
+    position:relative; background:var(--forest-950); overflow:hidden;
+  }
+  #vision::before{
+    content:''; position:absolute; inset:0; opacity:.4;
+    background-image:linear-gradient(rgba(201,162,39,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(201,162,39,.08) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+  #vision .wrap{ position:relative; }
+  #vision h2.section-title{ color:var(--canvas); }
+  #vision > .wrap > p{ font-size:16px; line-height:1.6; color:rgba(250,249,244,.6); max-width:620px; margin-bottom:64px; }
+  .pillars{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .pillar{
+    border-radius:16px; padding:28px; background:rgba(10,42,30,.55); backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(232,196,104,.15);
+    opacity:0; transform:translateY(20px); transition:opacity .5s ease-out, transform .5s ease-out;
+  }
+  .pillar.in-view{ opacity:1; transform:translateY(0); }
+  .pillar-icon{
+    width:44px; height:44px; border-radius:12px; background:rgba(201,162,39,.15); color:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:20px;
+  }
+  .pillar h3{ font-size:18px; font-weight:500; color:var(--canvas); margin-bottom:8px; }
+  .pillar p{ font-size:14px; line-height:1.55; color:rgba(250,249,244,.6); }
+
+  /* ---------- chat widget ---------- */
+  #chat-launcher{
+    position:fixed; bottom:24px; right:24px; z-index:300;
+    width:56px; height:56px; border-radius:999px; background:var(--forest-900); color:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    box-shadow:0 8px 32px rgba(4,21,15,.37); cursor:pointer; transition:transform .2s; border:none;
+  }
+  #chat-launcher:hover{ transform:scale(1.06); }
+  #chat-panel{
+    position:fixed; bottom:92px; right:24px; z-index:299; width:360px; max-width:calc(100vw - 32px);
+    height:448px; border-radius:24px; display:none; flex-direction:column; overflow:hidden;
+    background:rgba(10,42,30,.55); backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(232,196,104,.15); box-shadow:0 8px 32px rgba(4,21,15,.37);
+  }
+  #chat-panel.open{ display:flex; animation:modalIn .3s ease-out; }
+  .chat-head{ display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid rgba(250,249,244,.1); }
+  .chat-head .avatar{
+    width:36px; height:36px; border-radius:999px; background:rgba(201,162,39,.2); color:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; font-size:16px;
+  }
+  .chat-head .title{ font-family:'Fraunces',serif; font-size:14px; color:var(--canvas); }
+  .chat-head .status{ font-family:'JetBrains Mono',monospace; font-size:10px; color:rgba(250,249,244,.45); }
+  .chat-body{ flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:10px; }
+  .chat-body::-webkit-scrollbar{ width:6px; }
+  .chat-body::-webkit-scrollbar-thumb{ background:rgba(232,196,104,.35); border-radius:999px; }
+  .msg{ max-width:85%; padding:10px 14px; border-radius:16px; font-size:14px; line-height:1.5; }
+  .msg.assistant{ background:rgba(250,249,244,.1); color:var(--canvas); align-self:flex-start; }
+  .msg.user{ background:var(--gold-500); color:var(--forest-950); align-self:flex-end; }
+  .typing{ display:flex; gap:4px; padding:12px 16px; background:rgba(250,249,244,.1); border-radius:16px; align-self:flex-start; width:fit-content; }
+  .typing span{ width:6px; height:6px; border-radius:50%; background:rgba(250,249,244,.6); animation:blink 1s infinite; }
+  .typing span:nth-child(2){ animation-delay:.15s; }
+  .typing span:nth-child(3){ animation-delay:.3s; }
+  @keyframes blink{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+  .quick-prompts{ display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 12px; }
+  .qp-btn{
+    border:1px solid rgba(250,249,244,.15); border-radius:999px; padding:6px 12px; font-size:11px;
+    color:rgba(250,249,244,.7); cursor:pointer; transition:border-color .2s, color .2s;
+  }
+  .qp-btn:hover{ border-color:rgba(232,196,104,.5); color:var(--canvas); }
+  .chat-form{ display:flex; align-items:center; gap:8px; padding:12px 16px; border-top:1px solid rgba(250,249,244,.1); }
+  .chat-form input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--canvas); font-family:'Inter',sans-serif; font-size:14px;
+  }
+  .chat-form input::placeholder{ color:rgba(250,249,244,.35); }
+  .chat-send{
+    width:32px; height:32px; border-radius:999px; background:var(--gold-500); color:var(--forest-950);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; transition:transform .2s;
+  }
+  .chat-send:hover{ transform:scale(1.05); }
+
+  /* ---------- stat strip ---------- */
+  #stat-strip{ background:var(--forest-900); padding:64px 24px; }
+  .stat-strip-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:32px; text-align:center; }
+  .stat-strip-item .num{ font-family:'Fraunces',serif; font-size:44px; color:var(--gold-400); font-variant-numeric:tabular-nums; }
+  .stat-strip-item .lab{ margin-top:8px; font-size:13px; color:rgba(250,249,244,.55); }
+
+  /* ---------- gallery / illustrations ---------- */
+  #gallery{ background:var(--canvas); }
+  .gallery-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .gallery-item{
+    position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/3;
+    background:var(--forest-900); border:1px solid rgba(10,42,30,.08);
+    transition:transform .3s;
+  }
+  .gallery-item:hover{ transform:translateY(-4px); }
+  .gallery-item svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .gallery-cap{
+    position:absolute; left:0; right:0; bottom:0; padding:18px 20px;
+    background:linear-gradient(to top, rgba(4,21,15,.85), transparent);
+    color:var(--canvas); font-size:14px; font-weight:500;
+  }
+  .gallery-note{ margin-top:20px; font-size:12px; color:rgba(10,42,30,.45); font-style:italic; }
+
+  /* ---------- timeline ---------- */
+  #timeline{ background:var(--canvas); }
+  .timeline-list{ position:relative; margin-top:8px; }
+  .timeline-list::before{
+    content:''; position:absolute; left:19px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(to bottom, var(--gold-500), rgba(10,42,30,.1));
+  }
+  .timeline-row{ position:relative; padding-left:56px; margin-bottom:36px; }
+  .timeline-dot{
+    position:absolute; left:10px; top:2px; width:20px; height:20px; border-radius:999px;
+    background:var(--canvas); border:3px solid var(--gold-500); z-index:1;
+  }
+  .timeline-row.past .timeline-dot{ background:var(--gold-500); }
+  .timeline-year{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--forest-600); margin-bottom:4px; }
+  .timeline-row h4{ font-family:'Fraunces',serif; font-size:18px; margin-bottom:4px; }
+  .timeline-row p{ font-size:14px; color:rgba(10,42,30,.6); line-height:1.55; max-width:560px; }
+
+  /* ---------- testimonials ---------- */
+  #stories{ background:var(--forest-950); position:relative; overflow:hidden; }
+  #stories::before{
+    content:''; position:absolute; inset:0; opacity:.35;
+    background-image:linear-gradient(rgba(201,162,39,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(201,162,39,.08) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+  #stories .wrap{ position:relative; }
+  #stories h2.section-title{ color:var(--canvas); }
+  .story-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .story-card{
+    border-radius:16px; padding:28px; background:rgba(10,42,30,.55); backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(232,196,104,.15); color:var(--canvas);
+  }
+  .story-quote{ font-family:'Fraunces',serif; font-style:italic; font-size:16px; line-height:1.55; margin-bottom:20px; color:rgba(250,249,244,.9); }
+  .story-person{ display:flex; align-items:center; gap:12px; }
+  .story-avatar{
+    width:38px; height:38px; border-radius:999px; background:var(--gold-500); color:var(--forest-950);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:14px;
+  }
+  .story-name{ font-size:13px; font-weight:600; }
+  .story-role{ font-size:12px; color:rgba(250,249,244,.5); }
+
+  /* ---------- FAQ ---------- */
+  #faq{ background:var(--canvas); }
+  .faq-list{ max-width:760px; }
+  .faq-item{ border-bottom:1px solid rgba(10,42,30,.1); }
+  .faq-q{
+    width:100%; text-align:left; padding:22px 4px; display:flex; align-items:center; justify-content:space-between;
+    font-family:'Fraunces',serif; font-size:17px; cursor:none; color:var(--ink);
+  }
+  @media (max-width:768px), (hover:none){ .faq-q{ cursor:pointer; } }
+  .faq-q .chev{ transition:transform .25s; color:var(--forest-600); font-size:14px; flex-shrink:0; margin-left:16px; }
+  .faq-item.open .faq-q .chev{ transform:rotate(180deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+  .faq-a p{ padding:0 4px 22px; font-size:14px; line-height:1.6; color:rgba(10,42,30,.6); max-width:640px; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--forest-950); padding:64px 24px 32px; color:rgba(250,249,244,.6); }
+  .footer-top{
+    display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; max-width:1120px; margin:0 auto 40px;
+    padding-bottom:40px; border-bottom:1px solid rgba(250,249,244,.1);
+  }
+  .footer-brand{ max-width:320px; }
+  .footer-brand .font-display{ font-size:22px; color:var(--canvas); margin-bottom:12px; }
+  .footer-brand p{ font-size:13px; line-height:1.6; }
+  .newsletter{ max-width:340px; }
+  .newsletter h4{ color:var(--canvas); font-size:14px; margin-bottom:12px; font-weight:600; }
+  .newsletter-form{ display:flex; gap:8px; }
+  .newsletter-form input{
+    flex:1; padding:11px 14px; border-radius:999px; border:1px solid rgba(250,249,244,.15);
+    background:rgba(250,249,244,.05); color:var(--canvas); font-size:13px; outline:none;
+  }
+  .newsletter-form input::placeholder{ color:rgba(250,249,244,.35); }
+  .newsletter-form button{
+    padding:11px 20px; border-radius:999px; background:var(--gold-500); color:var(--forest-950);
+    font-size:13px; font-weight:600; white-space:nowrap; cursor:none;
+  }
+  @media (max-width:768px), (hover:none){ .newsletter-form button{ cursor:pointer; } }
+  .newsletter-msg{ margin-top:10px; font-size:12px; color:var(--gold-400); min-height:16px; }
+  .footer-bottom{ max-width:1120px; margin:0 auto; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; font-size:12px; }
+
+  /* ---------- leadership bio ---------- */
+  #leader-bio{ background:var(--canvas); }
+  .bio-layout{ display:grid; grid-template-columns:280px 1fr; gap:48px; align-items:start; }
+  @media (max-width:800px){ .bio-layout{ grid-template-columns:1fr; } }
+  .bio-seal{
+    position:relative; aspect-ratio:1/1; border-radius:24px; background:var(--forest-900);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .bio-seal svg{ width:70%; height:70%; }
+  .bio-facts{ margin-top:20px; border:1px solid rgba(10,42,30,.1); border-radius:16px; overflow:hidden; }
+  .bio-fact-row{
+    display:flex; justify-content:space-between; gap:12px; padding:12px 16px; font-size:13px;
+    border-bottom:1px solid rgba(10,42,30,.08);
+  }
+  .bio-fact-row:last-child{ border-bottom:none; }
+  .bio-fact-row .k{ color:rgba(10,42,30,.5); }
+  .bio-fact-row .v{ font-weight:600; text-align:right; }
+  .bio-copy p{ font-size:15px; line-height:1.7; color:rgba(10,42,30,.72); margin-bottom:18px; }
+  .bio-copy p:last-child{ margin-bottom:0; }
+  .bio-milestones{ margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .bio-milestone{ border-left:2px solid var(--gold-500); padding-left:14px; }
+  .bio-milestone .yr{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--forest-600); }
+  .bio-milestone .tt{ font-size:14px; font-weight:600; margin-top:2px; }
+  .bio-note{ margin-top:28px; font-size:12px; color:rgba(10,42,30,.45); font-style:italic; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+  @media (max-width:640px){
+    .hero h1{ font-size:38px; }
+    h2.section-title{ font-size:30px; }
+    .stat-grid{ grid-template-columns:repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="river-canvas"></canvas>
+  <div class="hero-fade"></div>
+  <p class="eyebrow font-mono">Government of Punjab &middot; 2026 Development Outlook</p>
+  <h1 class="font-display">Rising <em class="gold-text">Punjab</em></h1>
+  <p class="sub">A working record of Punjab&rsquo;s development initiatives under Chief Minister Maryam Nawaz &mdash; agriculture, infrastructure, technology, health and welfare, tracked project by project.</p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-gold" data-cursor="hover">Explore the Projects</a>
+    <a href="#vision" class="btn-outline" data-cursor="hover">Read the Vision</a>
+  </div>
+  <div class="scroll-cue">&#8595;</div>
+</section>
+
+<!-- ================= STAT STRIP ================= -->
+<section id="stat-strip">
+  <div class="stat-strip-grid wrap" id="stat-strip-grid"></div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="kicker dark font-mono">Development Dashboard</div>
+    <h2 class="section-title font-display">Initiatives in <em class="gold-text" style="font-style:italic;">motion</em></h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="kicker dark font-mono">Punjab in Motion</div>
+    <h2 class="section-title font-display">A province told through its <em class="gold-text" style="font-style:italic;">own imagery</em></h2>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <p class="gallery-note">Original vector illustrations created for this site — not photographs — styled around each initiative's theme.</p>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="kicker dark font-mono">Roadmap</div>
+    <h2 class="section-title font-display">Where the <em class="gold-text" style="font-style:italic;">province is headed</em></h2>
+    <div class="timeline-list" id="timeline-list"></div>
+  </div>
+</section>
+
+<!-- ================= LEADERSHIP BIO ================= -->
+<section class="section" id="leader-bio">
+  <div class="wrap">
+    <div class="kicker dark font-mono">Leadership</div>
+    <h2 class="section-title font-display">The significance of the <em class="gold-text" style="font-style:italic;">office &amp; its holder</em></h2>
+
+    <div class="bio-layout">
+      <div>
+        <div class="bio-seal">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#E8C468" stroke-width="2" opacity="0.5"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#C9A227" stroke-width="1.5" opacity="0.35"/>
+            <path d="M100 40 L112 82 L156 82 L120 108 L134 150 L100 124 L66 150 L80 108 L44 82 L88 82 Z" fill="#C9A227" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="bio-facts font-body">
+          <div class="bio-fact-row"><span class="k">Office</span><span class="v">19th Chief Minister of Punjab</span></div>
+          <div class="bio-fact-row"><span class="k">In office since</span><span class="v">26 February 2024</span></div>
+          <div class="bio-fact-row"><span class="k">Party role</span><span class="v">Senior Vice President, PML(N)</span></div>
+          <div class="bio-fact-row"><span class="k">Constituency</span><span class="v">PP-159, Lahore</span></div>
+          <div class="bio-fact-row"><span class="k">Education</span><span class="v">University of the Punjab</span></div>
+        </div>
+      </div>
+
+      <div class="bio-copy">
+        <p>Maryam Nawaz Sharif is the 19th Chief Minister of Punjab and the first woman to hold the office of chief minister in any province of Pakistan &mdash; a historic milestone in a role that governs the country's most populous province, home to well over half of Pakistan's population.</p>
+        <p>She entered frontline politics in 2012, leading PML(N)'s election campaign ahead of the 2013 general election, and went on to chair the Prime Minister's Youth Programme. She has served as a Vice President of PML(N) since 2023, and is the daughter of former Prime Minister Nawaz Sharif.</p>
+        <p>The significance of her tenure is generally discussed along two lines: the symbolic weight of a woman leading Pakistan's largest provincial government for the first time, and the practical scale of the office &mdash; overseeing agriculture, health, education, policing and infrastructure for a province of over 120 million people. This site tracks the initiatives launched under that mandate.</p>
+
+        <div class="bio-milestones">
+          <div class="bio-milestone"><div class="yr font-mono">2012</div><div class="tt">Enters frontline politics, leads PML(N)'s 2013 campaign</div></div>
+          <div class="bio-milestone"><div class="yr font-mono">2013&ndash;14</div><div class="tt">Chairperson, Prime Minister's Youth Programme</div></div>
+          <div class="bio-milestone"><div class="yr font-mono">2023</div><div class="tt">Elected Senior Vice President, PML(N)</div></div>
+          <div class="bio-milestone"><div class="yr font-mono">2024</div><div class="tt">Elected 19th Chief Minister of Punjab &mdash; first woman to hold the post</div></div>
+        </div>
+
+        <p class="bio-note">Biographical details sourced from public record as of early 2026; verify against official/current sources before publishing. Like any sitting political leader, her tenure is also a subject of active political debate in Pakistan &mdash; this section focuses on verifiable facts of the office rather than partisan assessment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISION ================= -->
+<section class="section" id="vision">
+  <div class="wrap">
+    <div class="kicker light font-mono">Vision &amp; Leadership</div>
+    <h2 class="section-title font-display">A policy framework built around <em class="gold-text" style="font-style:italic;">the citizen</em></h2>
+    <p>Chief Minister Maryam Nawaz&rsquo;s roadmap for Punjab centres on four pillars: agricultural resilience, digital and economic growth, citizen-facing welfare, and public safety infrastructure &mdash; each tracked through the initiatives above.</p>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<!-- ================= CITIZEN STORIES ================= -->
+<section class="section" id="stories">
+  <div class="wrap">
+    <div class="kicker light font-mono">On the Ground</div>
+    <h2 class="section-title font-display">Citizens on what&rsquo;s <em class="gold-text" style="font-style:italic;">changed</em></h2>
+    <div class="story-grid" id="story-grid"></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="kicker dark font-mono">Questions</div>
+    <h2 class="section-title font-display">Frequently <em class="gold-text" style="font-style:italic;">asked</em></h2>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="font-display">Rising Punjab</div>
+      <p>An independent tracker of Punjab's public development initiatives &mdash; agriculture, infrastructure, technology, health and welfare.</p>
+    </div>
+    <div class="newsletter">
+      <h4>Get monthly progress updates</h4>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="you@example.com" required />
+        <button type="submit" data-cursor="hover">Subscribe</button>
+      </form>
+      <div class="newsletter-msg" id="newsletter-msg"></div>
+    </div>
+  </div>
+  <div class="footer-bottom font-mono">
+    <span>&copy; 2026 Rising Punjab. Illustrative demo build.</span>
+    <span>Data placeholders &mdash; verify against official sources.</span>
+  </div>
+</footer>
+
+<!-- ================= CHAT WIDGET ================= -->
+<div id="chat-panel">
+  <div class="chat-head">
+    <span class="avatar">&#10022;</span>
+    <div>
+      <div class="title">Punjab AI Assistant</div>
+      <div class="status font-mono">Online &middot; Rising Punjab</div>
+    </div>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="quick-prompts" id="quick-prompts"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" placeholder="Ask about any initiative, the CM, or the roadmap..." autocomplete="off" />
+    <button type="submit" class="chat-send" data-cursor="hover">&#10148;</button>
+  </form>
+</div>
+<button id="chat-launcher" data-cursor="hover">&#128172;</button>
+
+<script>
+/* ===================== CUSTOM CURSOR ===================== */
+(function(){
+  var dot = document.getElementById('cursor-dot');
+  var ring = document.getElementById('cursor-ring');
+  var isTouch = window.matchMedia('(hover: none)').matches;
+  if(isTouch) return;
+  var rx=0, ry=0, tx=0, ty=0;
+  document.addEventListener('mousemove', function(e){
+    dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px';
+    dot.style.opacity = 1; ring.style.opacity = 1;
+    tx = e.clientX; ty = e.clientY;
+  });
+  document.addEventListener('mouseover', function(e){
+    var hoverEl = e.target.closest('[data-cursor="hover"]');
+    ring.classList.toggle('hover', !!hoverEl);
+  });
+  (function loop(){
+    rx += (tx-rx)*0.2; ry += (ty-ry)*0.2;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ===================== HERO RIVER LATTICE ===================== */
+(function(){
+  var canvas = document.getElementById('river-canvas');
+  var ctx = canvas.getContext('2d');
+  var pointer = {x:0.5, y:0.5};
+  var nodes = [];
+  var cols = 9, rows = 6;
+
+  function resize(){
+    canvas.width = canvas.offsetWidth * devicePixelRatio;
+    canvas.height = canvas.offsetHeight * devicePixelRatio;
+    nodes = [];
+    for(var r=0; r<=rows; r++){
+      for(var c=0; c<=cols; c++){
+        var x = (c/cols)*canvas.width + Math.sin(r)*20*devicePixelRatio;
+        var y = (r/rows)*canvas.height + Math.cos(c)*20*devicePixelRatio;
+        nodes.push({x:x, y:y, ox:x, oy:y});
+      }
+    }
+  }
+  function setPointer(px, py){
+    var rect = canvas.getBoundingClientRect();
+    pointer.x = (px-rect.left)/canvas.offsetWidth;
+    pointer.y = (py-rect.top)/canvas.offsetHeight;
+  }
+  window.addEventListener('mousemove', function(e){ setPointer(e.clientX, e.clientY); });
+  window.addEventListener('touchmove', function(e){
+    if(e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+  });
+  window.addEventListener('resize', resize);
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+    var px = pointer.x*canvas.width, py = pointer.y*canvas.height;
+    var colCount = cols+1;
+
+    nodes.forEach(function(n){
+      var dx = px-n.ox, dy = py-n.oy;
+      var dist = Math.hypot(dx,dy);
+      var pull = Math.max(0, 1 - dist/(canvas.width*0.35));
+      n.x = n.ox + dx*pull*0.12;
+      n.y = n.oy + dy*pull*0.12;
+    });
+
+    ctx.strokeStyle = 'rgba(232,196,104,0.14)';
+    ctx.lineWidth = 1*devicePixelRatio;
+    nodes.forEach(function(n,i){
+      var right = nodes[i+1], below = nodes[i+colCount];
+      if(right && (i+1)%colCount !== 0){
+        ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(right.x,right.y); ctx.stroke();
+      }
+      if(below){
+        ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(below.x,below.y); ctx.stroke();
+      }
+    });
+
+    nodes.forEach(function(n){
+      var dx = px-n.ox, dy = py-n.oy;
+      var dist = Math.hypot(dx,dy);
+      var glow = Math.max(0, 1 - dist/(canvas.width*0.3));
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, (1.5+glow*2.5)*devicePixelRatio, 0, Math.PI*2);
+      ctx.fillStyle = glow>0.05 ? 'rgba(232,196,104,'+(0.3+glow*0.6)+')' : 'rgba(250,249,244,0.25)';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize(); draw();
+})();
+
+/* ===================== PROJECT DATA ===================== */
+var ICONS = {
+  Agriculture: '&#127807;', Tech: '&#128241;', Infrastructure: '&#128737;',
+  Welfare: '&#127973;', Education: '&#128218;'
+};
+// NOTE: figures below are illustrative placeholders for the UI —
+// replace with verified figures from official Government of Punjab sources.
+var PROJECTS = [
+  { id:'sohni-dharti', title:'Sohni Dharti Programme', category:'Agriculture',
+    summary:'Support package for smallholder farmers covering inputs, credit access and mechanization.',
+    icon:'&#127807;', progress:62,
+    stats:[{label:'Districts covered',value:'36'},{label:'Farmers reached',value:'500K+'},{label:'Phase',value:'II of III'}],
+    milestones:[['Programme design & district mapping',true],['Phase I disbursement',true],['Phase II rollout',true],['Province-wide coverage',false]] },
+  { id:'kisan-card', title:'Kisan Card', category:'Agriculture',
+    summary:'A digital subsidy and credit card giving farmers direct, traceable access to input support.',
+    icon:'&#128179;', progress:71,
+    stats:[{label:'Cards issued',value:'700K+'},{label:'Partner banks',value:'5'},{label:'Subsidy channel',value:'Direct'}],
+    milestones:[['Pilot districts onboarded',true],['Bank integration complete',true],['Province-wide issuance',true],['Full digital marketplace',false]] },
+  { id:'e-bike', title:'e-Bike Scheme', category:'Tech',
+    summary:'Subsidised electric bikes for students and working women to cut commute costs and emissions.',
+    icon:'&#128690;', progress:45,
+    stats:[{label:'Units allotted',value:'20K+'},{label:'Charging points',value:'150+'},{label:'Cities live',value:'9'}],
+    milestones:[['Manufacturer partnerships',true],['First batch delivery',true],['Charging network expansion',false],['Province-wide access',false]] },
+  { id:'it-city', title:'IT City Lahore', category:'Tech',
+    summary:'A dedicated technology park to anchor software exports, startups and skilled employment.',
+    icon:'&#127970;', progress:34,
+    stats:[{label:'Planned area',value:'130+ acres'},{label:'Target jobs',value:'60K+'},{label:'Anchor tenants',value:'In talks'}],
+    milestones:[['Site allocation & masterplan',true],['Groundbreaking',true],['Core infrastructure build',false],['First tenants move in',false]] },
+  { id:'safe-city', title:'Safe City Expansion', category:'Infrastructure',
+    summary:'Extending CCTV surveillance, emergency response and traffic monitoring beyond Lahore.',
+    icon:'&#128737;', progress:58,
+    stats:[{label:'Cities added',value:'12'},{label:'Cameras deployed',value:'15K+'},{label:'Response time goal',value:'< 7 min'}],
+    milestones:[['Lahore network upgrade',true],['Divisional HQ rollout',true],['Tier-2 city expansion',false],['Province-wide integration',false]] },
+  { id:'field-hospitals', title:'Modernised Field Hospitals', category:'Welfare',
+    summary:'Mobile and fixed field hospitals bringing diagnostics and primary care closer to rural areas.',
+    icon:'&#127973;', progress:49,
+    stats:[{label:'Units operational',value:'40+'},{label:'Patients served',value:'1M+'},{label:'Free of cost',value:'Yes'}],
+    milestones:[['Mobile unit fleet launched',true],['Rural district coverage',true],['Diagnostic lab integration',false],['Full district saturation',false]] }
+];
+var CATEGORIES = ['All','Agriculture','Tech','Infrastructure','Welfare','Education'];
+
+/* ===================== RENDER FILTERS + GRID ===================== */
+var activeFilter = 'All';
+var filtersEl = document.getElementById('filters');
+var gridEl = document.getElementById('grid');
+
+CATEGORIES.forEach(function(cat){
+  var btn = document.createElement('button');
+  btn.className = 'filter-btn' + (cat==='All' ? ' active' : '');
+  btn.textContent = cat;
+  btn.setAttribute('data-cursor','hover');
+  btn.onclick = function(){
+    activeFilter = cat;
+    Array.from(filtersEl.children).forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderGrid();
+  };
+  filtersEl.appendChild(btn);
+});
+
+function renderGrid(){
+  gridEl.innerHTML = '';
+  var list = activeFilter==='All' ? PROJECTS : PROJECTS.filter(function(p){ return p.category===activeFilter; });
+  list.forEach(function(p, i){
+    var card = document.createElement('button');
+    card.className = 'card';
+    card.style.animationDelay = (i*0.04)+'s';
+    card.setAttribute('data-cursor','hover');
+    card.innerHTML =
+      '<div class="card-top">' +
+        '<span class="card-icon">'+p.icon+'</span>' +
+        '<span class="card-cat font-mono">'+p.category+'</span>' +
+      '</div>' +
+      '<h3 class="font-display">'+p.title+'</h3>' +
+      '<p class="summary">'+p.summary+'</p>' +
+      '<div class="progress-label font-mono"><span>Progress</span><span>'+p.progress+'%</span></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:'+p.progress+'%"></div></div>';
+    card.onclick = function(){ openModal(p); };
+    gridEl.appendChild(card);
+  });
+}
+renderGrid();
+
+/* ===================== MODAL ===================== */
+var overlay = document.getElementById('modal-overlay');
+var modalContent = document.getElementById('modal-content');
+
+function openModal(p){
+  var statsHtml = p.stats.map(function(s){
+    return '<div class="stat-box"><div class="val font-display">'+s.value+'</div><div class="lab font-mono">'+s.label+'</div></div>';
+  }).join('');
+  var milestonesHtml = p.milestones.map(function(m, i){
+    var label = m[0], done = m[1];
+    return '<div class="milestone">' +
+      '<span class="num '+(done?'done':'pending')+'">'+(i+1)+'</span>' +
+      '<span class="lbl '+(done?'done':'pending')+'">'+label+'</span>' +
+    '</div>';
+  }).join('');
+
+  modalContent.innerHTML =
+    '<div class="modal-head">' +
+      '<div><span class="cat font-mono">'+p.category+'</span><h3 class="font-display">'+p.title+'</h3></div>' +
+      '<button class="modal-close" id="modal-close-btn" data-cursor="hover">&#10005;</button>' +
+    '</div>' +
+    '<p class="summary">'+p.summary+'</p>' +
+    '<div class="stat-grid">'+statsHtml+'</div>' +
+    '<div class="progress-label font-mono"><span>Overall progress</span><span>'+p.progress+'%</span></div>' +
+    '<div class="progress-track"><div class="progress-fill" style="width:'+p.progress+'%"></div></div>' +
+    '<div style="height:16px"></div>' +
+    milestonesHtml;
+
+  overlay.classList.add('open');
+  document.getElementById('modal-close-btn').onclick = closeModal;
+}
+function closeModal(){ overlay.classList.remove('open'); }
+overlay.addEventListener('click', function(e){ if(e.target===overlay) closeModal(); });
+
+/* ===================== VISION PILLARS ===================== */
+var PILLARS = [
+  { icon:'&#129504;', title:'Agricultural resilience', body:'Direct support to smallholder farmers through subsidised inputs, credit access and mechanisation programmes.' },
+  { icon:'&#128200;', title:'Digital & economic growth', body:'Technology infrastructure and skills programmes aimed at IT exports, startups and youth employment.' },
+  { icon:'&#128101;', title:'Citizen-facing welfare', body:'Health, transport and social-support schemes designed around direct, traceable access for citizens.' },
+  { icon:'&#128506;', title:'Public safety & infrastructure', body:'Expansion of monitored, well-lit urban infrastructure and emergency response beyond the provincial capital.' }
+];
+var pillarsEl = document.getElementById('pillars');
+PILLARS.forEach(function(p){
+  var el = document.createElement('div');
+  el.className = 'pillar';
+  el.innerHTML =
+    '<div class="pillar-icon">'+p.icon+'</div>' +
+    '<h3 class="font-display">'+p.title+'</h3>' +
+    '<p>'+p.body+'</p>';
+  pillarsEl.appendChild(el);
+});
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in-view'); });
+}, {threshold:0.2});
+document.querySelectorAll('.pillar').forEach(function(el){ io.observe(el); });
+
+/* ===================== CHAT WIDGET ===================== */
+var chatPanel = document.getElementById('chat-panel');
+var chatLauncher = document.getElementById('chat-launcher');
+var chatBody = document.getElementById('chat-body');
+var chatForm = document.getElementById('chat-form');
+var chatInput = document.getElementById('chat-input');
+var quickPrompts = document.getElementById('quick-prompts');
+
+var QUICK_PROMPTS = [
+  'How do I apply for the Kisan Card?',
+  'Tell me about IT City Lahore',
+  'Who is Maryam Nawaz?',
+  'What\u2019s planned for 2027?'
+];
+var messageCount = 0;
+
+function addMessage(role, text){
+  var el = document.createElement('div');
+  el.className = 'msg '+role;
+  el.textContent = text;
+  chatBody.appendChild(el);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  messageCount++;
+  if(messageCount >= 2) quickPrompts.style.display = 'none';
+}
+
+/* Knowledge base: ordered list of {keywords, answer}. First match wins.
+   Each entry checked by substring match against the lower-cased input. */
+var KB = [
+  { keywords:['kisan card','kisan'],
+    answer:"The Kisan Card is issued through partner banks in your district \u2014 visit your nearest agriculture office or bank branch with your CNIC and land record to apply. Over 700K cards have been issued so far, across 5 partner banks." },
+  { keywords:['it city','tech park','technology park'],
+    answer:"IT City Lahore is a planned technology park on 130+ acres, targeting 60K+ jobs in software exports and startups. Groundbreaking has taken place and core infrastructure is currently underway." },
+  { keywords:['safe city','cctv','surveillance','camera'],
+    answer:"Safe City surveillance and emergency-response infrastructure is expanding from Lahore into 12 additional cities, with 15K+ cameras deployed so far and a target emergency response time under 7 minutes." },
+  { keywords:['sohni dharti'],
+    answer:"Sohni Dharti is a farmer support package covering subsidised inputs, credit access and mechanisation. It's currently in Phase II of III, and has reached 500K+ farmers across 36 districts." },
+  { keywords:['e-bike','ebike','electric bike','bike scheme'],
+    answer:"The e-Bike Scheme offers subsidised electric bikes to students and working women. 20K+ units have been allotted so far across 9 cities, with 150+ charging points live." },
+  { keywords:['field hospital','hospital','healthcare','clinic','doctor'],
+    answer:"Modernised field hospitals \u2014 both mobile and fixed \u2014 bring free diagnostics and primary care to rural areas. 40+ units are operational, having served 1M+ patients to date." },
+  { keywords:['tractor'],
+    answer:"The tractor distribution programme is nearing completion of its first two phases (20,000 tractors for farmers), with a further 10,000 planned." },
+  { keywords:['scholarship','honahar','laptop'],
+    answer:"Youth-focused welfare includes the Honahar Scholarship programme and free laptop distribution for students \u2014 part of the province's broader youth development push." },
+  { keywords:['maryam nawaz','chief minister','cm ', 'who is the cm','who is maryam'],
+    answer:"Maryam Nawaz Sharif is the 19th Chief Minister of Punjab, in office since 26 February 2024 \u2014 the first woman to hold a chief minister's office in any Pakistani province. See the Leadership section above for her full background." },
+  { keywords:['when did she become','since when','2024'],
+    answer:"Maryam Nawaz was elected Chief Minister of Punjab on 26 February 2024." },
+  { keywords:['first woman','woman cm','female'],
+    answer:"Yes \u2014 Maryam Nawaz is the first woman to serve as chief minister of any province in Pakistan's history." },
+  { keywords:['pml', 'party', 'vice president'],
+    answer:"Maryam Nawaz has served as Senior Vice President of PML(N) since January 2023, and has been a party member since 2007." },
+  { keywords:['2027', 'future', 'next phase', 'planned', 'roadmap', 'timeline'],
+    answer:"Looking ahead to 2027, the plan targets province-wide coverage for flagship welfare and agriculture programmes, plus the first tenants moving into IT City Lahore. See the Roadmap section above for the full timeline." },
+  { keywords:['progress', 'how much', 'percentage', 'stats', 'numbers'],
+    answer:"Across all six flagship initiatives tracked here, average progress currently sits around 53%. Each project card in the Dashboard shows its own progress bar and milestones \u2014 click any card for details." },
+  { keywords:['district', 'coverage', 'where', 'which cities'],
+    answer:"Combined, the tracked initiatives currently have at least one active programme in 36 districts across Punjab. Coverage varies by initiative \u2014 check each project card for specifics." },
+  { keywords:['eligib', 'apply', 'application', 'how do i', 'sign up', 'register'],
+    answer:"Application processes vary by programme \u2014 most (like the Kisan Card) are handled through partner banks or local government offices. Tell me which initiative you're asking about and I can point you in the right direction." },
+  { keywords:['official', 'government website', 'real', 'is this real'],
+    answer:"This is a demo build, not an official Government of Punjab website. All figures shown are illustrative placeholders \u2014 please verify anything here against official sources before relying on it." },
+  { keywords:['contact', 'email', 'reach', 'support'],
+    answer:"This demo doesn't have a live contact channel yet \u2014 in a production version, this is where a citizen support email or helpline would go." },
+  { keywords:['thank', 'thanks'],
+    answer:"You're welcome! Let me know if there's anything else about Rising Punjab's initiatives you'd like to explore." },
+  { keywords:['hello', 'hi ', 'hey', 'assalam'],
+    answer:"Hello! Ask me about any initiative on this page \u2014 the Kisan Card, IT City Lahore, Safe City, Sohni Dharti, e-Bikes, field hospitals, or the roadmap ahead." }
+];
+
+function simulatedReply(input){
+  var q = ' ' + input.toLowerCase() + ' ';
+  for(var i=0; i<KB.length; i++){
+    var entry = KB[i];
+    for(var j=0; j<entry.keywords.length; j++){
+      if(q.indexOf(entry.keywords[j]) > -1) return entry.answer;
+    }
+  }
+  return "I can share what's tracked on the Rising Punjab dashboard \u2014 try asking about the Kisan Card, IT City Lahore, Safe City expansion, Sohni Dharti, e-Bikes, field hospitals, the roadmap, or the Chief Minister's background.";
+}
+
+function sendMessage(text){
+  if(!text.trim()) return;
+  addMessage('user', text);
+  chatInput.value = '';
+  var typingEl = document.createElement('div');
+  typingEl.className = 'typing';
+  typingEl.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(typingEl);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  setTimeout(function(){
+    typingEl.remove();
+    addMessage('assistant', simulatedReply(text));
+  }, 900 + Math.random()*600);
+}
+
+QUICK_PROMPTS.forEach(function(p){
+  var btn = document.createElement('button');
+  btn.className = 'qp-btn';
+  btn.textContent = p;
+  btn.setAttribute('data-cursor','hover');
+  btn.onclick = function(){ sendMessage(p); };
+  quickPrompts.appendChild(btn);
+});
+
+addMessage('assistant', "Assalam-o-Alaikum! I'm the Punjab AI Assistant. Ask me about any initiative, the roadmap, or the Chief Minister's background.");
+
+chatLauncher.onclick = function(){
+  chatPanel.classList.toggle('open');
+  chatLauncher.innerHTML = chatPanel.classList.contains('open') ? '&#10005;' : '&#128172;';
+};
+chatForm.onsubmit = function(e){ e.preventDefault(); sendMessage(chatInput.value); };
+
+/* ===================== STAT STRIP (animated counters) ===================== */
+var STATS = [
+  { value:2100000, suffix:'+', label:'Citizens reached across active programmes' },
+  { value:36, suffix:'', label:'Districts with at least one live initiative' },
+  { value:6, suffix:'', label:'Flagship initiatives tracked on this dashboard' },
+  { value:53, suffix:'%', label:'Average progress across all initiatives' }
+];
+var statGrid = document.getElementById('stat-strip-grid');
+STATS.forEach(function(s, i){
+  var el = document.createElement('div');
+  el.className = 'stat-strip-item';
+  el.innerHTML = '<div class="num font-display" data-target="'+s.value+'" data-suffix="'+s.suffix+'">0</div><div class="lab">'+s.label+'</div>';
+  statGrid.appendChild(el);
+});
+function formatNum(n){
+  if(n>=1000000) return (n/1000000).toFixed(1).replace('.0','')+'M';
+  if(n>=1000) return Math.round(n/1000)+'K';
+  return n;
+}
+var statAnimated = false;
+var statIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting && !statAnimated){
+      statAnimated = true;
+      document.querySelectorAll('.stat-strip-item .num').forEach(function(numEl){
+        var target = parseInt(numEl.getAttribute('data-target'), 10);
+        var suffix = numEl.getAttribute('data-suffix');
+        var start = performance.now();
+        var dur = 1400;
+        function tick(now){
+          var p = Math.min(1, (now-start)/dur);
+          var eased = 1 - Math.pow(1-p, 3);
+          var current = Math.round(target*eased);
+          numEl.textContent = formatNum(current) + suffix;
+          if(p<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  });
+}, {threshold:0.4});
+statIO.observe(document.getElementById('stat-strip'));
+
+/* ===================== GALLERY — original SVG illustrations ===================== */
+var GALLERY = [
+  { label:'Sohni Dharti — canal-fed farmland', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#0A2A1E"/>' +
+      '<path d="M0 210 Q100 180 200 210 T400 210 V300 H0 Z" fill="#155238"/>' +
+      '<path d="M0 240 Q100 215 200 240 T400 240 V300 H0 Z" fill="#1C6B49"/>' +
+      '<line x1="60" y1="60" x2="60" y2="230" stroke="#E8C468" stroke-width="2" opacity="0.5"/>' +
+      '<line x1="140" y1="40" x2="140" y2="230" stroke="#E8C468" stroke-width="2" opacity="0.35"/>' +
+      '<line x1="260" y1="50" x2="260" y2="230" stroke="#E8C468" stroke-width="2" opacity="0.4"/>' +
+      '<line x1="340" y1="70" x2="340" y2="230" stroke="#E8C468" stroke-width="2" opacity="0.3"/>' +
+      '<circle cx="200" cy="60" r="34" fill="#C9A227" opacity="0.85"/>' +
+    '</svg>' },
+  { label:'Kisan Card — direct digital access', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#0F3D2B"/>' +
+      '<rect x="90" y="105" width="220" height="140" rx="16" fill="#0A2A1E" stroke="#E8C468" stroke-width="2"/>' +
+      '<rect x="115" y="135" width="46" height="34" rx="6" fill="#C9A227"/>' +
+      '<rect x="115" y="190" width="130" height="8" rx="4" fill="rgba(250,249,244,0.4)"/>' +
+      '<rect x="115" y="208" width="90" height="8" rx="4" fill="rgba(250,249,244,0.25)"/>' +
+      '<circle cx="270" cy="150" r="16" fill="none" stroke="#9B7FD4" stroke-width="2"/>' +
+      '<circle cx="270" cy="150" r="26" fill="none" stroke="#9B7FD4" stroke-width="1.5" opacity="0.5"/>' +
+    '</svg>' },
+  { label:'e-Bike Scheme — clean urban commute', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#04150F"/>' +
+      '<line x1="0" y1="230" x2="400" y2="230" stroke="rgba(250,249,244,0.15)" stroke-width="2"/>' +
+      '<circle cx="150" cy="200" r="28" fill="none" stroke="#E8C468" stroke-width="4"/>' +
+      '<circle cx="250" cy="200" r="28" fill="none" stroke="#E8C468" stroke-width="4"/>' +
+      '<path d="M150 200 L190 150 L230 150 L250 200 M190 150 L175 195" stroke="#C9A227" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="230" cy="150" r="6" fill="#9B7FD4"/>' +
+    '</svg>' },
+  { label:'IT City Lahore — technology park', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#0A2A1E"/>' +
+      '<rect x="60" y="120" width="50" height="130" fill="#155238"/>' +
+      '<rect x="130" y="80" width="55" height="170" fill="#1C6B49"/>' +
+      '<rect x="205" y="140" width="45" height="110" fill="#155238"/>' +
+      '<rect x="270" y="60" width="60" height="190" fill="#0F3D2B" stroke="#E8C468" stroke-width="1.5"/>' +
+      '<g fill="#E8C468" opacity="0.85">' +
+        '<rect x="280" y="80" width="10" height="10"/><rect x="300" y="80" width="10" height="10"/>' +
+        '<rect x="280" y="105" width="10" height="10"/><rect x="300" y="105" width="10" height="10"/>' +
+        '<rect x="280" y="130" width="10" height="10"/><rect x="300" y="130" width="10" height="10"/>' +
+      '</g>' +
+    '</svg>' },
+  { label:'Safe City — monitored infrastructure', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#04150F"/>' +
+      '<line x1="200" y1="260" x2="200" y2="90" stroke="rgba(250,249,244,0.3)" stroke-width="4"/>' +
+      '<rect x="160" y="60" width="80" height="34" rx="6" fill="#0F3D2B" stroke="#E8C468" stroke-width="2"/>' +
+      '<circle cx="182" cy="77" r="8" fill="#C9A227"/>' +
+      '<circle cx="218" cy="77" r="8" fill="#9B7FD4"/>' +
+      '<path d="M182 77 L110 150 M182 77 L60 200 M218 77 L290 150 M218 77 L340 200" stroke="#E8C468" stroke-width="1" opacity="0.35"/>' +
+    '</svg>' },
+  { label:'Field Hospitals — rural healthcare', svg:
+    '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="400" height="300" fill="#0F3D2B"/>' +
+      '<rect x="120" y="90" width="160" height="130" rx="8" fill="#0A2A1E" stroke="#E8C468" stroke-width="2"/>' +
+      '<rect x="185" y="120" width="30" height="80" fill="#C9A227"/>' +
+      '<rect x="160" y="145" width="80" height="30" fill="#C9A227"/>' +
+      '<rect x="90" y="220" width="220" height="10" fill="rgba(250,249,244,0.15)"/>' +
+    '</svg>' }
+];
+var galleryGrid = document.getElementById('gallery-grid');
+GALLERY.forEach(function(g){
+  var el = document.createElement('div');
+  el.className = 'gallery-item';
+  el.innerHTML = g.svg + '<div class="gallery-cap">'+g.label+'</div>';
+  galleryGrid.appendChild(el);
+});
+
+/* ===================== TIMELINE ===================== */
+var TIMELINE = [
+  { year:'2024', title:'Foundational rollout', body:'Kisan Card pilot districts, Safe City network upgrade in Lahore, and Sohni Dharti Phase I disbursement begin.', past:true },
+  { year:'2025', title:'Province-wide scaling', body:'e-Bike Scheme launches in 9 cities, IT City Lahore groundbreaking, field hospital fleet expands into rural districts.', past:true },
+  { year:'2026', title:'Current phase', body:'Kisan Card issuance crosses 700K, Safe City expands to 12 additional cities, Sohni Dharti enters Phase II.', past:true },
+  { year:'2027', title:'Full integration (planned)', body:'Target: province-wide coverage for flagship welfare and agriculture programmes, IT City first tenants move in.', past:false }
+];
+var timelineList = document.getElementById('timeline-list');
+TIMELINE.forEach(function(t){
+  var el = document.createElement('div');
+  el.className = 'timeline-row' + (t.past ? ' past' : '');
+  el.innerHTML =
+    '<div class="timeline-dot"></div>' +
+    '<div class="timeline-year">'+t.year+'</div>' +
+    '<h4 class="font-display">'+t.title+'</h4>' +
+    '<p>'+t.body+'</p>';
+  timelineList.appendChild(el);
+});
+
+/* ===================== CITIZEN STORIES ===================== */
+// Illustrative composite personas — not real, named individuals.
+var STORIES = [
+  { quote:'The Kisan Card meant I didn\u2019t have to go through a middleman for subsidised seed this season.', name:'Wheat farmer', role:'Sahiwal district', initial:'F' },
+  { quote:'The e-Bike cut my daily commute cost by more than half. I use it to get to my college every day.', name:'Student', role:'Faisalabad', initial:'S' },
+  { quote:'The mobile field hospital came to our village twice this year \u2014 my mother finally got a proper checkup.', name:'Resident', role:'Rural Multan', initial:'R' }
+];
+var storyGrid = document.getElementById('story-grid');
+STORIES.forEach(function(s){
+  var el = document.createElement('div');
+  el.className = 'story-card';
+  el.innerHTML =
+    '<p class="story-quote">\u201C'+s.quote+'\u201D</p>' +
+    '<div class="story-person">' +
+      '<span class="story-avatar font-display">'+s.initial+'</span>' +
+      '<div><div class="story-name">'+s.name+'</div><div class="story-role">'+s.role+'</div></div>' +
+    '</div>';
+  storyGrid.appendChild(el);
+});
+
+/* ===================== FAQ ===================== */
+var FAQS = [
+  { q:'How is "progress" calculated for each initiative?', a:'Progress reflects completed milestones out of the total planned for that initiative, as tracked on this dashboard. Replace with your own methodology when using real data.' },
+  { q:'Who is eligible for the Kisan Card?', a:'Registered farmers with verified land records in participating districts. Applications are handled through partner banks and local agriculture offices.' },
+  { q:'Is this an official Government of Punjab website?', a:'No \u2014 this is a demo build. All figures are illustrative placeholders and should be replaced with verified data before any public or official use.' },
+  { q:'How often is the dashboard updated?', a:'In a production version, this would sync on a regular cadence (e.g. monthly) with official programme data.' }
+];
+var faqList = document.getElementById('faq-list');
+FAQS.forEach(function(f){
+  var item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML =
+    '<button class="faq-q" data-cursor="hover"><span>'+f.q+'</span><span class="chev">&#9660;</span></button>' +
+    '<div class="faq-a"><p>'+f.a+'</p></div>';
+  var btn = item.querySelector('.faq-q');
+  var ans = item.querySelector('.faq-a');
+  btn.onclick = function(){
+    var isOpen = item.classList.contains('open');
+    faqList.querySelectorAll('.faq-item').forEach(function(other){
+      other.classList.remove('open');
+      other.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  };
+  faqList.appendChild(item);
+});
+
+/* ===================== NEWSLETTER ===================== */
+document.getElementById('newsletter-form').onsubmit = function(e){
+  e.preventDefault();
+  document.getElementById('newsletter-msg').textContent = 'Thanks \u2014 you\u2019re on the list. (Demo only, not wired to a backend.)';
+  e.target.reset();
+};
+</script>
+</body>
+</html>
